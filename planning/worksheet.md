@@ -149,6 +149,7 @@ You'll get further meeting people where they already are than asking them to com
 6. How do you respond when someone is scared? When someone is dismissive? When someone is angry?
    1. Scared? Empower them to make a difference and to not block-out what's going on
    2. Dismissive? Try to convince them of real risks and connect it to them personally
+   3. Angry? Find out what they're angry about, and help them channel it into positive action
 7. What's the one idea you want people to remember a week later?
    1. That the government's had the ability to do something about this for years and hasn't.
 8. Who could you test a 10-minute version on first, and ask for blunt feedback?

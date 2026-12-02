@@ -121,5 +121,4 @@ Starting question #3 ("What can someone with no technical background do?") is th
 
 ## Still open
 
-1. Worksheet 5.6: how to respond when someone is angry (used on the Take Part page).
-2. Are the second-wave pages (healthcare, Things People Say) outlined in enough detail, or should they stay stubs until launch?
+Nothing. Planning is complete, and the next step is building the site in Astro.

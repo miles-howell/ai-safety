@@ -20,7 +20,7 @@ A ladder from 5 minutes to an ongoing commitment. Each rung links to a section b
 
 ### 1. With people you know
 - How to start the conversation without it turning political. Use the "Talk about it" prompts from the question pages.
-- For when someone's scared, dismissive or angry: short guidance drawn from worksheet 5.6. (TODO: Miles to finish the "angry" answer.)
+- For when someone's scared, dismissive or angry: short guidance drawn from worksheet 5.6.
 
 ### 2. At work
 Based on worksheet 6.4: questions that are safe to ask your boss, for example:
