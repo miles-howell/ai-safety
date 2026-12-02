@@ -1,0 +1,23 @@
+title: Missouri bills would restrict or ban license-plate readers
+date: 2026-02-04
+level: state
+place: Missouri General Assembly
+topics: [government, surveillance]
+status: proposed
+summary: >-
+  SB 1027 would bar state and local governments from using plate-reader systems on public highways.
+  HB 3192, the "Missouri Automatic License Plate Reader Regulation Act," would ban using them for
+  general surveillance, immigration enforcement, civil code enforcement or monitoring lawful activity.
+  Lawmakers expect more work on the issue in the 2027 session.
+relatedQuestion: government
+sources:
+  - title: HB 3192 bill summary
+    publisher: Missouri House
+    url: https://documents.house.mo.gov/billtracking/bills261/sumpdf/HB3192I.pdf
+  - title: SB 1027 fiscal note
+    publisher: Missouri Senate
+    url: https://senate.mo.gov/FiscalNotes/2026-1/5126S.02I.ORG.pdf
+  - title: Missouri lawmakers anticipate work regulating Flock cameras
+    publisher: KCTV5
+    url: https://www.kctv5.com/2026/09/16/missouri-lawmakers-anticipates-lots-work-regulating-flock-cameras-similar-systems-after-governors-executive-order/
+lastChecked: 2026-12-02

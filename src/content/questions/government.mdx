@@ -16,15 +16,63 @@ sources:
     publisher: KY3
     url: https://www.ky3.com/2026/09/22/springfield-mayor-explains-decision-send-flock-camera-review-committee-amid-pushback/
     date: Sept 22, 2026
-  - title: Coverage of Springfield's license-plate reader expansion
-    publisher: Springfield News-Leader
-    url: https://news.yahoo.com/more-license-plate-readers-being-091813005.html
-    date: "2026"
   - title: "Mass surveillance or crime-fighting tool? Experts debate Flock cameras as Excelsior Springs removes system"
     publisher: KSHB
     url: https://www.kshb.com/news/local-news/missouri/clay-county/mass-surveillance-or-crime-fighting-tool-experts-debate-flock-cameras-as-excelsior-springs-removes-system
     date: Oct 2026
+  - title: Missouri Gov. Kehoe issues executive order restricting license plate reader data
+    publisher: KY3
+    url: https://www.ky3.com/2026/09/16/missouri-gov-kehoe-issues-executive-order-restricting-license-plate-reader-data/
+    date: Sept 16, 2026
+  - title: Springfield police say new state order on license plate readers won't change policy
+    publisher: KY3
+    url: https://www.ky3.com/2026/09/18/springfield-police-say-new-state-order-license-plate-readers-wont-change-policy/
+    date: Sept 18, 2026
+  - title: Springfield Police Department chief details license plate reader safeguards amid privacy protests
+    publisher: KY3
+    url: https://www.ky3.com/2026/11/04/springfield-police-department-chief-details-license-plate-reader-safeguards-amid-privacy-protests/
+    date: Nov 4, 2026
+  - title: Springfield (MO) Police Department transparency portal
+    publisher: Flock Safety
+    url: https://transparency.flocksafety.com/springfield-mo-pd
+  - title: Aurora police settle with Colorado woman for $1.9M after video of her and kids held at gunpoint went viral
+    publisher: CBS News Colorado
+    url: https://cbsnews.com/colorado/news/aurora-police-settle-colorado-woman-viral-video-held-gunpoint-brittney-gilliam
+    date: Feb 2024
+  - title: "Do Flock cameras actually reduce crime? The jury is still out"
+    publisher: Institute for Justice (an advocacy group that opposes license-plate surveillance)
+    url: https://ij.org/article/do-flock-cameras-actually-reduce-crime-the-jury-is-still-out/
+    date: Sept 17, 2026
+  - title: Impacts of large-scale license plate reader deployment on criminal investigations
+    publisher: National Institute of Justice (study published in Police Quarterly, 2019)
+    url: https://nij.ojp.gov/library/publications/impacts-large-scale-license-plate-reader-deployment-criminal-investigations
+  - title: Study of license plate readers in general police patrol
+    publisher: Journal of Experimental Criminology
+    url: https://link.springer.com/article/10.1007/s11292-021-09473-y
+    date: "2021"
+  - title: Brazilian city enacts an ordinance that was secretly written by ChatGPT
+    publisher: Associated Press (via News4JAX)
+    url: https://www.news4jax.com/tech/2023/11/30/brazilian-city-enacts-an-ordinance-secretly-written-by-a-surprising-new-staffer-chatgpt/
+    date: Nov 30, 2023
+  - title: Missouri lawmakers anticipate lots of work regulating Flock cameras after governor's executive order
+    publisher: KCTV5
+    url: https://www.kctv5.com/2026/09/16/missouri-lawmakers-anticipates-lots-work-regulating-flock-cameras-similar-systems-after-governors-executive-order/
+    date: Sept 16, 2026
+  - title: HB 3192 bill summary (Missouri Automatic License Plate Reader Regulation Act)
+    publisher: Missouri House of Representatives
+    url: https://documents.house.mo.gov/billtracking/bills261/sumpdf/HB3192I.pdf
+    date: "2026"
+  - title: Josh Hawley and Flock automated license plate readers
+    publisher: KCUR
+    url: https://www.kcur.org/politics-elections-and-government/2026-09-30/josh-hawley-flock-automated-license-plate-readers
+    date: Sept 30, 2026
+  - title: Springfield council members propose changes to public hearing rules
+    publisher: KY3
+    url: https://www.ky3.com/2026/11/18/springfield-council-members-propose-changes-public-hearing-rules/
+    date: Nov 17, 2026
 changes:
+  - date: 2026-12-02
+    note: Added sourced research on Missouri's executive order, Springfield police safeguards, wrongful stops, the research on whether cameras work, and AI-drafted laws.
   - date: 2026-12-02
     note: First version.
 ---
@@ -41,7 +89,13 @@ import PlateToStop from '../../components/visuals/PlateToStop.astro';
 
 Springfield has 41 license-plate reader cameras made by a company called Flock.<Cite n={2} /> Police say the cameras help them solve cases.<Cite n={2} /> Some residents worry the cameras track everyone, not just suspects.
 
-On September 22, 2026, the city council voted 5–3 to send a review of the cameras to a committee instead of holding a public hearing. Two residents were cited at that meeting.<Cite n={1} /><Cite n={2} /> Near Kansas City, Excelsior Springs voted on October 19 to remove its Flock cameras.<Cite n={4} />
+On September 22, 2026, the city council voted 5–3 to send a review of the cameras to a committee instead of holding a public hearing. Two residents were cited at that meeting.<Cite n={1} /><Cite n={2} /> Near Kansas City, Excelsior Springs voted on October 19 to remove its Flock cameras.<Cite n={3} />
+
+Since then:
+
+- **The state stepped in.** On September 16, Gov. Mike Kehoe signed an executive order requiring most plate data to be deleted within 30 days, banning vendors from selling Missouri data, and barring facial recognition from being added to these systems. It applies to state agencies and state-funded local police; other departments are only encouraged to follow it.<Cite n={4} /> Springfield police said their own rules already meet or exceed the state's.<Cite n={5} />
+- **Springfield police explained their safeguards.** In November, Chief Paul Williams described monthly reviews of searches, discipline or even criminal charges for misuse, and limiting data sharing to agencies that share back. The department also published a public transparency page.<Cite n={6} /><Cite n={7} />
+- **The council is debating its own rules.** Two council members proposed requiring a public hearing before the council rewrites a bill. A vote was scheduled for November 30.<Cite n={16} /> <Todo kind="research">Result of the Nov. 30 vote</Todo>
 
 The same question is coming up in towns all over the country. It's a good example of a bigger one: **when should government use AI, and who gets to decide?**
 
@@ -49,12 +103,11 @@ The same question is coming up in towns all over the country. It's a good exampl
 
 <Part kind="known">
 
-- **License-plate readers aren't new.** Police have used them for decades. What's newer is cameras that send every read to a shared, searchable database that many agencies can use. <Todo>History of ALPR use and the shift to networked systems</Todo>
+- **License-plate readers aren't new.** Police have used them for years. What's newer is cameras that send every read to a shared, searchable database that many agencies can use. <Todo>History of ALPR use and the shift to networked systems</Todo>
 - **They record everyone.** The cameras capture every passing plate, with a time and place, not only cars police are looking for.
-- **They do help solve some cases.** <Todo>Documented cases, including any public statements from Springfield PD</Todo>
-- **They sometimes get it wrong.** Misread plates and bad "hot list" entries have led to people being wrongly stopped. <Todo>Documented misread cases</Todo>
-- **Where the data goes depends on local rules.** How long reads are kept, and who can search them, is set by city policy and the vendor contract. <Todo kind="research">Springfield's data retention and sharing policy, from council documents or a records request</Todo>
-- **Other government uses are spreading too**, like chatbots on city websites and AI used to help draft legislation. <Todo>Cited examples of AI used to draft legislation</Todo>
+- **They sometimes get it wrong, with serious results.** In 2020, a plate reader in Aurora, Colorado flagged a family's SUV as a stolen motorcycle from another state. Officers held the family, including four girls, at gunpoint and handcuffed two of them. The city paid $1.9 million to settle in 2024.<Cite n={8} />
+- **Where the data goes depends on the rules.** In Springfield, the police department's transparency page lists its usage rules, search counts and data-retention rules.<Cite n={7} /> Missouri's new executive order sets a 30-day deletion rule for agencies it covers.<Cite n={4} />
+- **Governments are using AI to write laws, too.** In 2023, a city council in Porto Alegre, Brazil unanimously passed an ordinance that, it turned out, had been written entirely by ChatGPT. The councilman who used it didn't tell his colleagues until after the vote.<Cite n={12} />
 
 </Part>
 
@@ -66,9 +119,9 @@ The same question is coming up in towns all over the country. It's a good exampl
 
 <Part kind="uncertain">
 
+- **Whether the cameras reduce crime.** The research is mixed. A study of a city with about 100 fixed cameras found clearance rates for car theft and robbery went up after installation, but the change wasn't statistically significant.<Cite n={10} /> A 2021 study of cameras on patrol cars found little clear evidence they prevent crime.<Cite n={11} /> A 2026 study of Flock found less car theft and more solved car thefts, but critics say its design can't prove the cameras caused that.<Cite n={9} />
 - **How often these systems are wrong.** Independent audits of deployed systems are rare, so error rates are hard to pin down.
-- **Whether cameras prevent crime, or mostly help solve it afterward.** <Todo kind="research">What the research says</Todo>
-- **Who's responsible when the system gets the wrong person:** the city, the police department or the company that built it. This is still being worked out in courts and contracts.
+- **Who's responsible when the system gets the wrong person:** the city, the police department or the company that built it. In the Aurora case, the city paid.<Cite n={8} /> The rules are still being worked out in courts and contracts.
 
 </Part>
 
@@ -100,16 +153,16 @@ These are the main positions, each said the way people who hold it would say it.
 <Part kind="decide">
 
 - **City council:** approves camera contracts and use policies. Public comment happens here.
-- **Police department:** sets day-to-day rules, like what officers must check before a stop.
-- **State of Missouri:** can set rules for every city at once. <Todo kind="research">Any Missouri law or bill on license-plate readers</Todo>
+- **Police department:** sets day-to-day rules, like who can search the data and what officers must check before a stop.
+- **State of Missouri:** the governor's executive order now sets rules for state-funded agencies.<Cite n={4} /> Bills to restrict or ban plate readers were filed in the 2026 session, including HB 3192,<Cite n={14} /> and lawmakers expect to take the issue up again.<Cite n={13} /> New bills can't be filed until January 2027 unless there's a special session.<Cite n={4} />
 - **The camera company:** designs the product and its default settings for storing and sharing data.
-- **Federal government:** a limited role so far.
+- **Federal government:** a limited role so far. Sen. Josh Hawley has proposed a bill to stop local governments from selling plate-reader data.<Cite n={15} />
 
 </Part>
 
 <Part kind="act">
 
-- **5 minutes:** Read Springfield's camera policy. <Todo kind="research">Link to the policy once found</Todo>
+- **5 minutes:** Look at [Springfield's camera transparency page](https://transparency.flocksafety.com/springfield-mo-pd), which shows where the cameras are, how often they're searched and the data rules.<Cite n={7} />
 - **15 minutes:** Email your city council member and say what you think, or ask what they think. [How to find yours →](/take-part/#city)
 - **An evening:** Go to a council meeting, or sign up to speak during public comment. [How public comment works →](/take-part/#city)
 - **Keep track:** Follow the committee review on [Current State](/now/).
