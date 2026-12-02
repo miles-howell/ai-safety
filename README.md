@@ -3,7 +3,7 @@
 The hard questions about AI, broken down in plain English, so anyone can take part in deciding what comes next.
 Live at **safety.plannedpixel.com** (a Planned Pixel project).
 
-Built with [Astro](https://astro.build). The output is plain static HTML/CSS, with a little JavaScript only for the interactive visuals and the theme toggle.
+Built with [Astro](https://astro.build). The output is plain static HTML/CSS, with a little JavaScript only for the interactive visuals and the theme toggle
 
 ## Run it locally
 
