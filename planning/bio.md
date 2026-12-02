@@ -2,17 +2,15 @@
 
 Drafted from plannedpixel.com and the GitHub profile README, for Miles to revise.
 
-**To confirm:**
-- Is "Springfield, Missouri" right?
-- Should it mention working in IT at a health plan? The worksheet keeps the employer out, but naming the *industry* is honest and relevant to the healthcare question. Your call.
+Confirmed Dec 2, 2026: Miles is from Republic, MO, and works in IT in Springfield. The bio doesn't name the employer or the industry.
 
 ## Two-sentence version (worksheet 7.1, events, footer)
 
-> I'm Miles Howell, an IT engineer in Missouri who has been building and taking apart machine learning systems since high school, and who started a college study group that explained AI in plain English. I'm not a lawyer, a policymaker or a professional researcher. I'm someone who understands how this technology works and thinks everyone affected by it deserves a say in how it's used.
+> I'm Miles Howell, an IT engineer from Republic, Missouri, who has been building and taking apart machine learning systems since high school, and who started a college study group that explained AI in plain English. I'm not a lawyer, a policymaker or a professional researcher. I'm someone who understands how this technology works and thinks everyone affected by it deserves a say in how it's used.
 
 ## About-page version
 
-> I'm Miles Howell. I work in IT in Missouri, and I've been curious about how AI actually works since high school, back when I built a one-neuron network from scratch to tell limes from lemons. I also co-led my school's programming club and helped consult on Missouri's first high-school cybersecurity curriculum.
+> I'm Miles Howell. I'm from Republic, Missouri, and I work in IT in Springfield. I've been curious about how AI actually works since high school, back when I built a one-neuron network from scratch to tell limes from lemons. I also co-led my school's programming club and helped consult on Missouri's first high-school cybersecurity curriculum.
 >
 > In college I started an AI study group open to anyone at the school. There were no undergraduate AI classes yet, so we broke the ideas down in plain English. That's the same thing I'm trying to do here, for a much bigger and more important audience.
 >
@@ -22,4 +20,4 @@ Drafted from plannedpixel.com and the GitHub profile README, for Miles to revise
 
 ## One-line version (social, newsletter footer)
 
-> Miles Howell is a Missouri IT engineer who explains AI's hard questions in plain English so more people can have a say in them.
+> Miles Howell is an IT engineer from Republic, Missouri, who explains AI's hard questions in plain English so more people can have a say in them.

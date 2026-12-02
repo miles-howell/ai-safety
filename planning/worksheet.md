@@ -177,7 +177,7 @@ Your mission depends on this step. If someone leaves an event convinced they sho
 A project that says "don't just trust the companies" has to be easy to trust itself.
 
 1. Why should someone listen to you on this? Write a two-sentence bio that's honest about what you are and aren't (an IT engineer, not a researcher or a lawyer).
-   1. DRAFT (see planning/bio.md): I'm Miles Howell, an IT engineer in Missouri who has been building and taking apart machine learning systems since high school, and who started a college study group that explained AI in plain English. I'm not a lawyer, a policymaker or a professional researcher. I'm someone who understands how this technology works and thinks everyone affected by it deserves a say in how it's used.
+   1. DRAFT (see planning/bio.md): I'm Miles Howell, an IT engineer from Republic, Missouri, who has been building and taking apart machine learning systems since high school, and who started a college study group that explained AI in plain English. I'm not a lawyer, a policymaker or a professional researcher. I'm someone who understands how this technology works and thinks everyone affected by it deserves a say in how it's used.
 2. Who could you bring in to cover your gaps (a local professor, a lawyer, a teacher, someone from healthcare, someone who's skeptical of AI regulation)?
 3. Will you accept money or sponsorship from AI companies? From advocacy groups? How will you disclose who funds what?
    1. I'll cross that bridge when/if that ever happens

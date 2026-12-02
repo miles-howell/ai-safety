@@ -11,13 +11,15 @@ Draft, Dec 2, 2026. Nothing here is built yet. Page-by-page outlines are in `out
 | 3 | Donations | None at launch, because there's no entity to receive them. The About page says "funded personally by Miles; no outside money." |
 | 4 | Visuals | Decided per question. Each question page gets at least one visual so no page is a wall of text. |
 | 5 | Content | Miles writes and reviews everything. Guests are quoted from interviews; a teacher might write a section in specific cases. |
-| 6 | Reading level | Target about 8th grade. English only for now. (Assumed; not yet confirmed.) |
+| 6 | Reading level | Target about 8th grade. English only for now. |
 | 7 | Tracker | "Current state of affairs" and the events/decisions tracker are one section. It launches with the state of affairs; ongoing tracking depends on free time and friends helping. |
 | 8 | Launch scope | Home, 2 question pages, Take Part, Current State, About, newsletter. |
 | 9 | Newsletter / analytics | Buttondown (free tier). Privacy-friendly analytics with no cookies: GoatCounter (free for non-commercial use) or Cloudflare Web Analytics (free). |
-| 10 | Build tool | **Open.** See comparison below. |
+| 10 | Build tool | **Astro**, with Pages CMS added for the tracker once friends contribute. See comparison below. |
 | 11 | Hosting | GitHub Pages, same as plannedpixel. Cloudflare Pages remains a fallback. |
 | 12 | Style | Daylight Pixel look, reworked for a general audience, with a dark mode. |
+| 13 | Site name | "AI Safety for Everyone", with "a Planned Pixel project" in the footer (for now). |
+| 14 | Bio | From Republic, MO; works in IT in Springfield. Name neither the employer nor the industry. |
 | — | Partners | Not contacting AISAP or the AI User Safety Initiative. Both focus on *using* AI safely, but many people we're trying to reach don't use AI or dislike it. |
 
 ### Positioning that came out of these answers
@@ -49,7 +51,7 @@ The hard requirements:
 
 **Add-on for any generator option: a Git-based editor such as Decap CMS or Pages CMS.** It gives friends a simple web form (for example, "Add tracker entry"). Saving the form makes a commit to the repo, so there's no server, no cost, and everything stays open source and reviewable. Pages CMS is the simpler one to set up.
 
-**Recommendation: Astro, with Pages CMS for the tracker once friends start helping.**
+**Decided: Astro, with Pages CMS for the tracker once friends start helping.**
 
 - The two things that make this site different are visuals that vary per question and content that has to stay sourced and current. Those are what Astro's MDX and validated collections handle well.
 - If you'd rather keep a small, slow-changing toolchain closer to how plannedpixel is built, Eleventy is a close second. It can do everything here with somewhat more manual wiring.
@@ -119,8 +121,5 @@ Starting question #3 ("What can someone with no technical background do?") is th
 
 ## Still open
 
-1. Build tool: Astro (recommended), Eleventy, or hand-built?
-2. Reading level and language: are 8th grade and English-only OK?
-3. Site name for the header. Options: "AI Safety for Everyone" (the worksheet title), or "Planned Pixel Safety." Since it lives on a plannedpixel subdomain, I'd use the clearer **AI Safety for Everyone** and put "a Planned Pixel project" in the footer.
-4. Bio: draft in `bio.md`. Should it name the health-plan industry, or just say "IT"?
-5. Do you want the second-wave pages (healthcare, Things People Say) outlined in detail now, or kept as stubs?
+1. Worksheet 5.6: how to respond when someone is angry (used on the Take Part page).
+2. Are the second-wave pages (healthcare, Things People Say) outlined in enough detail, or should they stay stubs until launch?
