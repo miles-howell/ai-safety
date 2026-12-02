@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Todo from '../components/Todo.astro';
+import EffortLadder from '../components/visuals/EffortLadder.astro';
+---
+<Base title="Take part" description="You don't need to understand the code. Most decisions about AI near you are made by people you can reach. Here's how, starting with the easiest.">
+  <div class="container narrow">
+    <header class="page-head">
+      <p class="label">Take part</p>
+      <h1 class="page-title">You don't need to understand the code. You need to show up.</h1>
+      <p class="page-intro">Most decisions about AI near you are made by people you can reach: your school board, your city council, your boss, your doctor. Here's how, starting with the easiest.</p>
+    </header>
+
+    <div style="margin-top:32px"><EffortLadder /></div>
+
+    <article class="prose">
+      <section class="part k-act" id="people">
+        <p class="label">Start here</p>
+        <h2>With people you know</h2>
+        <p>The easiest thing you can do this week is talk about it. Ask a friend or family member what they think about one of <a href="/questions/">the questions</a>. Each question page ends with a few conversation starters.</p>
+        <p>Keep it about the question, not about political sides. "Should the city have a public hearing before adding cameras?" starts a better conversation than "Are you for or against surveillance?"</p>
+        <h3>When someone feels strongly</h3>
+        <ul>
+          <li><strong>If they're scared:</strong> don't brush it off. Point them toward something they can do, so the worry has somewhere to go. Tuning it out doesn't make it go away.</li>
+          <li><strong>If they're dismissive:</strong> connect it to their own life: their kids' school, their car on a camera, their next doctor's visit. You don't have to use AI for it to affect you.</li>
+          <li><strong>If they're angry:</strong> find out what they're angry about. Then help them turn it into something useful, like an email to a council member or a comment at a meeting.</li>
+        </ul>
+      </section>
+
+      <section class="part k-act" id="work">
+        <p class="label">At work</p>
+        <h2>At your job</h2>
+        <p>A well-thought-out question isn't going to get anyone fired. These are reasonable things to ask a manager:</p>
+        <ul>
+          <li>"How am I expected to use AI in my job, if at all?"</li>
+          <li>"What safeguards do we have for customer or patient information?"</li>
+          <li>"Who do I tell if an AI tool gets something wrong?"</li>
+        </ul>
+        <p>If you have any say in which tools your workplace buys, ask the vendor: what data does it collect, who can see it, how often is it wrong, and who is responsible when it is?</p>
+      </section>
+
+      <section class="part k-act" id="schools">
+        <p class="label">Schools</p>
+        <h2>Your school district</h2>
+        <p>School boards are elected, and their meetings are open to the public. That makes them one of the most direct ways to have a say.</p>
+        <ul>
+          <li>Ask your child's school: "Do you have an AI policy, and where can I read it?"</li>
+          <li>Find your board's meeting schedule and public comment rules. <Todo kind="research">Springfield, Republic and Nixa school board schedules and comment rules</Todo></li>
+          <li>Talk with your own kids about when AI is and isn't okay to use. <a href="/questions/kids/">Read the breakdown on kids and AI →</a></li>
+        </ul>
+      </section>
+
+      <section class="part k-act" id="city">
+        <p class="label">City &amp; county</p>
+        <h2>City council and public comment</h2>
+        <p>City councils approve things like camera contracts and software purchases. You can email your council member, go to meetings, and in many cities sign up to speak.</p>
+        <ul>
+          <li>Find your council member. <Todo kind="research">Link to Springfield's council district lookup</Todo></li>
+          <li>How public comment works in Springfield: how to sign up, time limits, and which meetings allow it. <Todo kind="research">Springfield's public comment rules</Todo></li>
+          <li>Read the agenda before a meeting. Look for items about cameras, data, software contracts or "technology services."</li>
+        </ul>
+        <h3>A 3-minute public comment</h3>
+        <ol>
+          <li>Say your name and where you live.</li>
+          <li>Name the agenda item you're speaking about.</li>
+          <li>Make one point, with one reason or example.</li>
+          <li>Ask for one specific thing: a public hearing, a written policy, a vote, an answer.</li>
+          <li>Thank them. Then follow up by email.</li>
+        </ol>
+      </section>
+
+      <section class="part k-act" id="state">
+        <p class="label">Missouri</p>
+        <h2>The state legislature</h2>
+        <ul>
+          <li>Find your state representative and state senator. <Todo kind="research">Link to Missouri's legislator lookup</Todo></li>
+          <li>Bills get public hearings in committee, where anyone can submit testimony. <Todo kind="research">How to submit witness testimony in Missouri</Todo></li>
+          <li>We list Missouri AI bills on <a href="/now/">Current State</a>.</li>
+        </ul>
+      </section>
+
+      <section class="part k-act" id="federal">
+        <p class="label">Federal</p>
+        <h2>Congress and federal agencies</h2>
+        <ul>
+          <li>Vote, and contact your members of Congress. A short, personal message in your own words gets more attention than a form letter.</li>
+          <li>Federal agencies take public comments on proposed rules at <a href="https://www.regulations.gov">regulations.gov</a>. Anyone can comment.</li>
+        </ul>
+      </section>
+
+      <section class="part k-act" id="doctor">
+        <p class="label">Healthcare</p>
+        <h2>At the doctor's office</h2>
+        <p>You can ask: "Is AI used anywhere in my care? Can I opt out?" You have a right to ask questions about your own care.</p>
+      </section>
+
+      <section class="part k-act" id="organize">
+        <p class="label">Go further</p>
+        <h2>Bring other people in</h2>
+        <ul>
+          <li>Host a conversation with friends, a church group or coworkers, using one of the question pages.</li>
+          <li>Help us track local decisions. If you hear about an AI decision in the Springfield area, <a href="https://github.com/miles-howell/ai-safety/issues">let us know</a>.</li>
+        </ul>
+      </section>
+
+      <div class="callout" style="margin-top:48px">
+        <p><strong>We point to processes, not politicians.</strong> We list elected officials by role and how to reach them. We never rate, endorse or oppose candidates.</p>
+      </div>
+    </article>
+
+    <Newsletter heading="Want to know when to show up?" text="We'll email when there's a meeting, hearing or comment deadline worth knowing about." />
+  </div>
+</Base>

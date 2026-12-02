@@ -1,0 +1,10 @@
+---
+// The main positions on a values question, each stated the way its supporters would.
+interface Props { items: { name: string; view: string }[] }
+const { items } = Astro.props;
+---
+<ul class="positions">
+  {items.map((p) => (
+    <li><strong>{p.name}</strong><p>{p.view}</p></li>
+  ))}
+</ul>

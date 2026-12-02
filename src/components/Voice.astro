@@ -1,0 +1,10 @@
+---
+// A quote from an interview. With no `quote`, renders a placeholder for the interview still to do.
+interface Props { quote?: string; who: string }
+const { quote, who } = Astro.props;
+---
+{quote ? (
+  <figure class="voice"><blockquote>“{quote}”</blockquote><figcaption>— {who}</figcaption></figure>
+) : (
+  <figure class="voice"><blockquote><span class="todo todo-voice">{who}</span></blockquote></figure>
+)}

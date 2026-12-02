@@ -1,0 +1,6 @@
+---
+// Superscript link to a numbered source at the bottom of the page.
+interface Props { n: number }
+const { n } = Astro.props;
+---
+<sup class="cite"><a href={`#src-${n}`} aria-label={`Source ${n}`}>[{n}]</a></sup>

@@ -1,0 +1,32 @@
+---
+// Ways to take part, from five minutes to an ongoing commitment.
+const STEPS = [
+  { time: '5 min', what: 'Talk about it with one person', href: '#people' },
+  { time: '5 min', what: 'Ask one question at work, school or the doctor’s office', href: '#work' },
+  { time: '1 min', what: 'Sign up for updates on local decisions', href: '#signup-h' },
+  { time: '15 min', what: 'Email an elected official', href: '#city' },
+  { time: '2 hrs', what: 'Go to a public meeting', href: '#city' },
+  { time: '3 min + prep', what: 'Speak during public comment', href: '#city' },
+  { time: 'Ongoing', what: 'Host a conversation, or help track local decisions', href: '#organize' },
+];
+---
+<ol class="ladder panel" aria-label="Ways to take part, from easiest to most involved">
+  {STEPS.map((s, i) => (
+    <li style={`--w:${55 + i * 7.5}%`}>
+      <a href={s.href}><span class="time">{s.time}</span><span class="what">{s.what}</span></a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .ladder { margin: 0; padding: 18px; list-style: none; display: grid; gap: 8px; }
+  .ladder li { width: var(--w); min-width: min(100%, 300px); }
+  .ladder a {
+    display: flex; gap: 14px; align-items: center; padding: 10px 14px;
+    background: var(--paper); border: 2px solid var(--ink); color: var(--ink); text-decoration: none;
+  }
+  .ladder a:hover { background: var(--chip); }
+  .ladder .time { flex: none; min-width: 72px; font-family: var(--pixel); font-size: 11px; letter-spacing: 0.05em; color: var(--act); }
+  .ladder .what { font-weight: 500; }
+  @media (max-width: 560px) { .ladder li { width: 100%; } }
+</style>

@@ -1,0 +1,24 @@
+---
+import { SITE } from '../config';
+interface Props { heading?: string; text?: string }
+const {
+  heading = 'Get one email when something changes',
+  text = 'New breakdowns, local decisions and ways to weigh in. No spam, no ads.',
+} = Astro.props;
+---
+<section class="cta" aria-labelledby="signup-h">
+  <div>
+    <h2 id="signup-h">{heading}</h2>
+    <p>{text}</p>
+  </div>
+  {SITE.buttondown ? (
+    <form class="signup" action={`https://buttondown.com/api/emails/embed-subscribe/${SITE.buttondown}`} method="post">
+      <label class="visually-hidden" for="bd-email">Email address</label>
+      <input type="email" name="email" id="bd-email" required placeholder="you@example.com" autocomplete="email" />
+      <button class="btn btn-primary" type="submit">Subscribe</button>
+      <p class="note">Handled by Buttondown. Unsubscribe any time.</p>
+    </form>
+  ) : (
+    <p class="muted"><strong>The newsletter is coming soon.</strong></p>
+  )}
+</section>

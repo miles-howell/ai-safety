@@ -1,0 +1,7 @@
+---
+// A visible placeholder for anything not yet sourced, researched or recorded.
+// Kept visible on purpose: the site never fills a gap with an unsourced claim.
+interface Props { kind?: 'source' | 'research' | 'voice' }
+const { kind = 'source' } = Astro.props;
+---
+<span class={`todo todo-${kind}`}><slot /></span>

@@ -1,0 +1,80 @@
+---
+// "Who's in the room?" The layers of people deciding how kids meet AI.
+// Without JS every layer's details are listed; with JS, tap a ring to see one at a time.
+const RINGS = [
+  { id: 'family', name: 'Family', decides: 'Which devices and apps kids have, and the rules at home.', lever: 'You. Talk with your kids about when AI is and isn’t okay to use.' },
+  { id: 'school', name: 'Teachers & school', decides: 'Whether AI is allowed on assignments, and how it’s taught in class.', lever: 'Ask the teacher or principal what the rules are and why.' },
+  { id: 'district', name: 'School board', decides: 'District-wide AI policy, and which AI tools the district buys.', lever: 'Board members are elected. Public comment at board meetings is open to everyone.' },
+  { id: 'state', name: 'State of Missouri', decides: 'Education laws and laws about things like deepfake images of minors.', lever: 'Your state representative and senator.', todo: 'Which Missouri laws currently apply' },
+  { id: 'federal', name: 'Federal government', decides: 'National rules on collecting children’s data online.', lever: 'Your members of Congress.', todo: 'Current federal children’s online privacy rules, and any AI-specific bills' },
+];
+---
+<figure class="rooms panel" data-rooms>
+  <figcaption><strong>Who's in the room when kids meet AI?</strong> <span class="muted rooms-hint" hidden>Tap a ring to see what each one decides.</span></figcaption>
+  <div class="rooms-grid">
+    <div class="rings" aria-hidden="true">
+      {RINGS.reduce((inner: any, r) => (
+        <div class={`ring ring-${r.id}`} data-ring={r.id}>
+          <button type="button" tabindex="-1" data-pick={r.id}>{r.name}</button>
+          {inner}
+        </div>
+      ), <div class="ring-core">Your kid</div>)}
+    </div>
+    <div class="ring-panels">
+      <div class="ring-tabs" role="tablist" aria-label="Who decides" hidden>
+        {RINGS.map((r, i) => <button type="button" role="tab" class="btn btn-small" aria-selected={i === 0 ? 'true' : 'false'} data-pick={r.id}>{r.name}</button>)}
+      </div>
+      {RINGS.map((r) => (
+        <section class="ring-panel" data-panel={r.id}>
+          <h3>{r.name}</h3>
+          <p><strong>Decides:</strong> {r.decides}</p>
+          <p><strong>How to reach them:</strong> {r.lever}</p>
+          {r.todo && <p><span class="todo todo-research">{r.todo}</span></p>}
+        </section>
+      ))}
+      <p class="companies"><strong>Always in the room:</strong> the companies that make the apps. They set age limits, safety filters and how their products are designed, within whatever rules the layers above set.</p>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .rooms { margin: 0 0 16px; padding: 22px; }
+  .rooms figcaption { margin-bottom: 16px; }
+  .rooms-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  @media (max-width: 700px) { .rooms-grid { grid-template-columns: 1fr; } }
+  .ring { padding: 6px 10px 10px; border: 2px solid var(--ink); background: var(--paper); }
+  .ring .ring { background: var(--card); }
+  .ring .ring .ring { background: var(--paper); }
+  .ring .ring .ring .ring { background: var(--card); }
+  .ring .ring .ring .ring .ring { background: var(--paper); }
+  .ring > button {
+    display: block; margin: 0 0 6px; padding: 2px 0; background: none; border: 0; cursor: pointer;
+    font-family: var(--pixel); font-size: 11px; letter-spacing: 0.06em; color: var(--ink); text-align: left;
+  }
+  .ring.active { border-color: var(--values); box-shadow: inset 0 0 0 2px var(--values); }
+  .ring.active > button { color: var(--values); }
+  .ring-core { padding: 18px; text-align: center; font-weight: 700; background: var(--highlight); border: 2px solid var(--ink); }
+  .ring-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .ring-tabs [aria-selected="true"] { background: var(--ink); color: var(--on-ink); }
+  .ring-panel { margin-bottom: 14px; }
+  .ring-panel h3 { margin: 0 0 4px; font-size: 19px; }
+  .ring-panel p { margin: 0 0 6px; font-size: 16px; }
+  .companies { margin: 0; padding: 12px 14px; background: var(--chip); font-size: 16px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rooms]').forEach((root) => {
+    const tabs = root.querySelector<HTMLElement>('.ring-tabs')!;
+    tabs.hidden = false;
+    root.querySelector<HTMLElement>('.rooms-hint')!.hidden = false;
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    function show(id: string) {
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+      root.querySelectorAll<HTMLElement>('[data-ring]').forEach((r) => r.classList.toggle('active', r.dataset.ring === id));
+      tabs.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-selected', String((b as HTMLElement).dataset.pick === id)));
+    }
+    root.querySelectorAll<HTMLElement>('[data-pick]').forEach((b) =>
+      b.addEventListener('click', (e) => { e.stopPropagation(); show(b.dataset.pick!); }));
+    show(panels[0].dataset.panel!);
+  });
+</script>

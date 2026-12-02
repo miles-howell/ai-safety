@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { SITE } from '../config';
+
+const CHANGELOG = [
+  { date: 'Dec 2, 2026', what: 'Long-term risks', old: 'Talk only about today’s AI harms; future risks are a distraction.', now: 'Today’s harms and long-term, worst-case risks both deserve attention. We lead with today’s because they already affect people.', why: 'A fact check showed we had misread a source, and on reflection we agree both matter.' },
+  { date: 'Dec 2, 2026', what: 'Self-regulation', old: 'AI companies can’t be trusted to regulate themselves.', now: 'AI companies shouldn’t be the only ones regulating themselves, and their leaders have said they don’t want to be. Accountability comes through the democratic process.', why: 'Leaders of major AI companies have repeatedly asked for regulation.' },
+];
+const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : `${SITE.repo}/issues`;
+---
+<Base title="About" description="Who's behind AI Safety for Everyone, what we will and won't do, how we're funded, and how we correct mistakes.">
+  <div class="container narrow">
+    <header class="page-head">
+      <p class="label">About</p>
+      <h1 class="page-title">The hard questions about AI, for everyone</h1>
+      <p class="page-intro">We make the hard problems around AI safety approachable to everyone, whatever their experience with technology, and we encourage everyone to help build a safe future by taking part in the democratic process.</p>
+    </header>
+
+    <article class="prose">
+      <section class="part" id="believe">
+        <p class="label">01 / What we believe</p>
+        <h2>Our starting points</h2>
+        <ul>
+          <li><strong>AI affects everyone,</strong> including people who never use it.</li>
+          <li><strong>AI companies shouldn't be the only ones deciding how AI is governed,</strong> and their leaders have said they don't want to be.</li>
+          <li><strong>Today's harms and long-term risks both deserve attention.</strong> We lead with today's because they're already affecting people's lives, and they're where local voices count most.</li>
+          <li><strong>AI has real benefits worth protecting.</strong> This isn't an anti-technology site, and we don't tell anyone whether to use AI.</li>
+        </ul>
+      </section>
+
+      <section class="part" id="who">
+        <p class="label">02 / Who's behind this</p>
+        <h2>Hi, I'm Miles</h2>
+        <p>I'm Miles Howell. I'm from Republic, Missouri, and I work in IT in Springfield. I've been curious about how AI actually works since high school, back when I built a one-neuron network from scratch to tell limes from lemons. I also co-led my school's programming club and helped consult on Missouri's first high-school cybersecurity curriculum.</p>
+        <p>In college I started an AI study group open to anyone at the school. There were no undergraduate AI classes yet, so we broke the ideas down in plain English. That's the same thing I'm trying to do here, for a much bigger and more important audience.</p>
+        <p>Here's what I'm not: a lawyer, a policymaker, or a professional AI researcher. I do independent AI research on my own time, but this site doesn't ask you to take my word for anything. Every claim links to its source, and where I'm unsure, I say so.</p>
+        <p>My own opinions on AI policy live on my personal blog{SITE.personalBlog ? <>, <a href={SITE.personalBlog}>here</a></> : ' (coming soon)'}, kept separate from this site.</p>
+      </section>
+
+      <section class="part" id="never">
+        <p class="label">03 / Ground rules</p>
+        <h2>What we will never do</h2>
+        <ul>
+          <li>Run ads or sell anything.</li>
+          <li>Endorse or oppose political candidates.</li>
+          <li>Take sides on issues outside AI safety.</li>
+          <li>Tell you whether to use AI.</li>
+        </ul>
+      </section>
+
+      <section class="part" id="funding">
+        <p class="label">04 / Funding</p>
+        <h2>Who pays for this</h2>
+        <p>This site is paid for personally by Miles. We take no donations, sponsorships, or money from AI companies or advocacy groups.</p>
+        <p>If that ever changes, this section will say who, how much and when, before any money is accepted.</p>
+      </section>
+
+      <section class="part" id="accuracy">
+        <p class="label">05 / Accuracy</p>
+        <h2>How we stay accurate</h2>
+        <ul>
+          <li>Every factual claim links to a source. Where we haven't found one yet, the page says so in a highlighted note.</li>
+          <li>Every question page shows when it was last reviewed, and warns you when it's due for another look.</li>
+          <li>When we get something wrong, we fix it on the page and add a dated note saying what changed.</li>
+        </ul>
+        <p>Found a mistake? <a href={contact}>Tell us.</a></p>
+      </section>
+
+      <section class="part" id="changelog">
+        <p class="label">06 / Changelog</p>
+        <h2>When our positions change</h2>
+        <p>Changing your mind when the evidence changes is a good thing. Here's every time we have, newest first.</p>
+        {CHANGELOG.map((c) => (
+          <div class="callout">
+            <p><strong>{c.date} · {c.what}</strong></p>
+            <p><span class="muted">Before:</span> {c.old}</p>
+            <p><span class="muted">Now:</span> {c.now}</p>
+            <p><span class="muted">Why:</span> {c.why}</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="part" id="open">
+        <p class="label">07 / Open source</p>
+        <h2>See every change</h2>
+        <p>The whole site is <a href={SITE.repo}>open source on GitHub</a>. Anyone can see every edit we've ever made.</p>
+      </section>
+
+      <section class="part" id="disagree">
+        <p class="label">08 / Disagree?</p>
+        <h2>Good.</h2>
+        <p>This only works if people with different views take part. If you think we've left out a position, or stated one unfairly, <a href={contact}>tell us</a>. We'd rather hear it than not.</p>
+      </section>
+    </article>
+
+    <Newsletter />
+  </div>
+</Base>

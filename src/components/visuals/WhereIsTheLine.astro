@@ -1,0 +1,105 @@
+---
+// "Where do you draw the line?" Government uses of AI from routine to invasive.
+// Without JS it's a readable list; with JS the reader can mark where their line is.
+// The choice is saved only in the reader's own browser.
+const RUNGS = [
+  { name: 'Writing help on city documents', what: 'Staff use spell-check or AI writing tools on emails, reports and notices.' },
+  { name: 'A chatbot on the city website', what: 'Answers routine questions, like trash pickup days or how to pay a water bill.' },
+  { name: 'Smart traffic signals', what: 'Signal timing that adjusts on its own to how much traffic is waiting.' },
+  { name: 'AI helping draft laws', what: 'Staff or lawmakers use AI to write first drafts of ordinances or bills.' },
+  { name: 'License-plate reader cameras', what: 'Cameras record every passing plate with a time and place, and check it against a list of wanted vehicles.', here: 'Springfield has 41 Flock cameras.' },
+  { name: 'Facial recognition', what: 'Matching a face in a photo or video to a database of known people.' },
+  { name: 'Predictive policing', what: 'Software that forecasts where crime might happen, or who might be involved, to decide where officers go.' },
+  { name: 'Automated benefit decisions', what: 'Software that flags or denies applications for public benefits like food or housing help.' },
+];
+---
+<div class="line-viz panel" data-line-viz>
+  <p class="lv-intro">
+    These are real ways governments can use AI, ordered roughly from routine to invasive.{' '}
+    <strong>You might order them differently, and that's part of the point.</strong>{' '}
+    <span class="lv-js-only" hidden>Tap <em>“My line is here”</em> on the first one you're <em>not</em> okay with.</span>
+  </p>
+  <ol class="lv-rungs">
+    {RUNGS.map((r, i) => (
+      <li class="lv-rung" data-i={i}>
+        <div class="lv-text">
+          <strong>{r.name}</strong>
+          <span>{r.what}</span>
+          {r.here && <span class="lv-here">Around here: {r.here}</span>}
+        </div>
+        <div class="lv-side">
+          <span class="lv-mark" aria-hidden="true"></span>
+          <button type="button" class="btn btn-small lv-pick" hidden aria-pressed="false">My line is here</button>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="lv-result" aria-live="polite" hidden>
+    <p class="lv-summary"></p>
+    <p class="muted">People draw this line in different places. Facts can tell us how well each tool works, but not how much is too much. That's a values question, and it's yours to weigh in on.</p>
+    <button type="button" class="btn btn-small lv-reset">Start over</button>
+  </div>
+  <p class="lv-note muted">Your choice stays in your browser. We don't collect it.</p>
+</div>
+
+<style>
+  .line-viz { margin: 0 0 16px; padding: 22px; }
+  .lv-intro { margin: 0 0 16px; }
+  .lv-rungs { margin: 0; padding: 0; list-style: none; counter-reset: rung; }
+  .lv-rung {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 14px;
+    padding: 12px 14px; border-left: 6px solid var(--rule); background: var(--paper);
+  }
+  .lv-rung + .lv-rung { margin-top: 6px; }
+  .lv-text strong { display: block; }
+  .lv-text span { display: block; font-size: 16px; color: var(--ink-soft); }
+  .lv-text .lv-here { margin-top: 4px; font-weight: 600; color: var(--values); }
+  .lv-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .lv-mark { font-family: var(--pixel); font-size: 11px; letter-spacing: 0.06em; }
+  .lv-pick[aria-pressed="true"] { background: var(--values); border-color: var(--values); color: var(--on-ink); }
+  .lv-rung.ok { border-left-color: var(--act-bar); }
+  .lv-rung.ok .lv-mark::before { content: "OKAY WITH IT"; color: var(--act); }
+  .lv-rung.no { border-left-color: var(--values); }
+  .lv-rung.no .lv-mark::before { content: "NOT OKAY"; color: var(--values); }
+  .lv-rung.line { box-shadow: inset 0 3px 0 var(--values); }
+  .lv-result { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--rule); }
+  .lv-summary { font-weight: 600; font-size: 19px; }
+  .lv-note { margin: 14px 0 0; font-size: 14px; }
+  @media (max-width: 560px) {
+    .lv-rung { grid-template-columns: 1fr; }
+    .lv-side { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 12px; }
+  }
+</style>
+
+<script>
+  const KEY = 'line-viz-government';
+  document.querySelectorAll<HTMLElement>('[data-line-viz]').forEach((root) => {
+    const rungs = [...root.querySelectorAll<HTMLElement>('.lv-rung')];
+    const result = root.querySelector<HTMLElement>('.lv-result')!;
+    const summary = root.querySelector<HTMLElement>('.lv-summary')!;
+    root.querySelectorAll<HTMLElement>('.lv-pick, .lv-js-only').forEach((el) => (el.hidden = false));
+
+    function apply(line: number | null) {
+      rungs.forEach((r, i) => {
+        r.classList.toggle('ok', line !== null && i < line);
+        r.classList.toggle('no', line !== null && i >= line);
+        r.classList.toggle('line', line !== null && i === line);
+        r.querySelector('.lv-pick')!.setAttribute('aria-pressed', String(i === line));
+      });
+      result.hidden = line === null;
+      if (line !== null) {
+        summary.textContent = line === 0
+          ? "You're not okay with any of these uses."
+          : `You're okay with ${line} of these ${rungs.length} uses. Your line falls before “${rungs[line].querySelector('strong')!.textContent}.”`;
+      }
+      try { line === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, String(line)); } catch (e) {}
+    }
+
+    rungs.forEach((r, i) => r.querySelector('.lv-pick')!.addEventListener('click', () => apply(i)));
+    root.querySelector('.lv-reset')!.addEventListener('click', () => apply(null));
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved !== null && rungs[Number(saved)]) apply(Number(saved));
+    } catch (e) {}
+  });
+</script>

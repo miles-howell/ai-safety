@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { fmtDate } from '../../lib/format';
+
+// Drafts are previewable with `npm run dev` but never built for the live site.
+export async function getStaticPaths() {
+  const all = (await getCollection('questions'))
+    .filter((q) => import.meta.env.DEV || q.data.status === 'published')
+    .sort((a, b) => a.data.order - b.data.order);
+  return all.map((q, i) => ({ params: { slug: q.id }, props: { q, next: all[i + 1] ?? all[0] } }));
+}
+
+const { q, next } = Astro.props;
+const { Content } = await render(q);
+const d = q.data;
+const overdue = Date.now() > d.nextReview.getTime();
+---
+<Base title={d.title} description={d.short}>
+  <div class="container narrow">
+    <header class="page-head">
+      <p class="label"><a href="/questions/" style="color:inherit;text-decoration:none">The questions</a> / {String(d.order).padStart(2, '0')}</p>
+      <h1 class="page-title">{d.title}</h1>
+      {d.status === 'draft' && <p class="todo todo-research">Draft. Not published on the live site</p>}
+      <div class="short-version">
+        <p class="label">The short version</p>
+        <p>{d.short}</p>
+      </div>
+      <p class="meta">
+        <span>Last reviewed {fmtDate(d.lastReviewed)}</span>
+        {overdue
+          ? <span class="stale">This page is due for review and may be out of date.</span>
+          : <span>Next review by {fmtDate(d.nextReview)}</span>}
+      </p>
+    </header>
+
+    <article class="prose">
+      <Content />
+
+      {d.sources.length > 0 && (
+        <section class="part" aria-labelledby="sources-h">
+          <p class="label">Sources</p>
+          <h2 id="sources-h">Where this comes from</h2>
+          <ol class="sources">
+            {d.sources.map((s, i) => (
+              <li id={`src-${i + 1}`}>
+                <a href={s.url}>{s.title}</a>{s.publisher && <>, {s.publisher}</>}{s.date && <>, {s.date}</>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {d.changes.length > 0 && (
+        <section class="part" aria-labelledby="changes-h">
+          <p class="label">Changelog</p>
+          <h2 id="changes-h">Changes to this page</h2>
+          <ul>
+            {d.changes.map((c) => <li><strong>{fmtDate(c.date)}:</strong> {c.note}</li>)}
+          </ul>
+        </section>
+      )}
+    </article>
+
+    {next && next.id !== q.id && (
+      <nav class="next-q" aria-label="More questions">
+        <a href="/questions/">← All questions</a>
+        <a href={`/questions/${next.id}/`}>Next: {next.data.title} →</a>
+      </nav>
+    )}
+    <Newsletter />
+  </div>
+</Base>

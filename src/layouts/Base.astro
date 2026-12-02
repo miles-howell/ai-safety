@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.name;
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+    <script is:inline>
+      // Apply a saved theme choice before first paint. No saved choice = follow the system.
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    {SITE.goatcounter && (
+      <script is:inline data-goatcounter={`https://${SITE.goatcounter}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="container">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <i class="ink"></i><i class="gold"></i><i class="ink"></i>
+            <i class="pink"></i><i class="ink"></i><i></i>
+            <i class="ink"></i><i></i><i class="gold"></i>
+          </span>
+          {SITE.name}
+        </a>
+        <div class="nav-wrap">
+          <nav class="site-nav" aria-label="Main">
+            {NAV.map((n) => (
+              <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+            ))}
+          </nav>
+          <button class="theme-toggle" type="button" id="theme-toggle" hidden>
+            <svg class="ico" viewBox="0 0 4 4" width="14" height="14" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="4" height="4" fill="none" stroke="currentColor" stroke-width="1"/><rect x="2" y="0" width="2" height="4" fill="currentColor"/></svg><span class="txt">Dark mode</span>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p><strong>{SITE.name}</strong> · a <a href={SITE.parent}>Planned Pixel</a> project by Miles Howell</p>
+          <p>No ads. No sales. No outside funding. <a href={SITE.repo}>Open source on GitHub</a>.</p>
+          <a class="pp-button" href={SITE.parent}><img src="/img/plannedpixel-88x31.png" width="88" height="31" alt="Planned Pixel" /></a>
+        </div>
+        <div>
+          <ul class="footer-links">
+            {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+          <p style="margin-top:10px">© {year} Miles Howell</p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      // Theme toggle: shown only when JS runs. Flips between light and dark and remembers it.
+      (function () {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        const root = document.documentElement;
+        const current = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const label = () => { btn.querySelector('.txt').textContent = current() === 'dark' ? 'Light mode' : 'Dark mode'; };
+        btn.hidden = false;
+        label();
+        btn.addEventListener('click', function () {
+          const next = current() === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          label();
+        });
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+---
+// One section of a breakdown. `kind` sets the color and label so every page reads the same way.
+interface Props {
+  kind: 'known' | 'uncertain' | 'disagree' | 'decide' | 'act' | 'local' | 'visual' | 'voices' | 'talk';
+  title?: string;
+}
+const LABELS: Record<Props['kind'], [string, string]> = {
+  local: ['Close to home', 'Why it matters around here'],
+  known: ['Facts', 'What we know'],
+  uncertain: ['Not settled yet', "What we don't know yet"],
+  disagree: ['Values', 'Where people disagree'],
+  visual: ['See it', ''],
+  decide: ['Who decides', 'Who decides?'],
+  act: ['Take part', 'What you can do'],
+  voices: ['Voices', 'What people around here say'],
+  talk: ['Talk about it', 'Questions to talk about'],
+};
+const { kind, title } = Astro.props;
+const [label, defaultTitle] = LABELS[kind];
+const id = kind;
+---
+<section class={`part k-${kind}`} id={id} aria-labelledby={`${id}-h`}>
+  <p class="label">{label}</p>
+  <h2 id={`${id}-h`}>{title ?? defaultTitle}</h2>
+  <slot />
+</section>

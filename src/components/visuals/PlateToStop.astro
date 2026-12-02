@@ -1,0 +1,48 @@
+---
+// How a license-plate read becomes a traffic stop, step by step, with where it can go wrong.
+const STEPS = [
+  { step: 'A camera photographs your plate', wrong: 'Nothing yet, but it records every car, not only suspects.', who: 'The city chooses where cameras go.' },
+  { step: 'Software reads the letters and numbers', wrong: 'Dirty, bent or look-alike characters can be misread.', who: 'The camera company builds the software.' },
+  { step: 'The read is stored with a time and place', wrong: 'Over time, stored reads can show where a car goes and when.', who: 'Rules on how long data is kept, and who can search it, are set by the city and the vendor contract.' },
+  { step: 'It’s checked against a “hot list”', wrong: 'Lists of stolen or wanted vehicles can be out of date or entered wrong.', who: 'Police and other agencies maintain the lists.' },
+  { step: 'An alert goes to officers', wrong: 'A match is not proof. A misread or bad list entry still triggers an alert.', who: 'Department policy says what officers must check first.' },
+  { step: 'An officer decides whether to stop the car', wrong: 'If the alert is wrong and isn’t double-checked, the wrong person is stopped.', who: 'The officer and the department are responsible for the stop.' },
+];
+---
+<figure class="flow panel">
+  <figcaption class="flow-cap">
+    <strong>How a plate read becomes a traffic stop</strong>
+    <span class="muted">How these systems work in general. <span class="todo todo-research">Check each step against Flock's documentation and Springfield PD's written policy</span></span>
+  </figcaption>
+  <ol class="flow-steps">
+    {STEPS.map((s, i) => (
+      <li>
+        <span class="flow-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <div>
+          <strong>{s.step}</strong>
+          <p><span class="tag-wrong">Can go wrong:</span> {s.wrong}</p>
+          <p><span class="tag-who">Who's responsible:</span> {s.who}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .flow { margin: 0 0 16px; padding: 22px; }
+  .flow-cap { margin-bottom: 16px; }
+  .flow-cap strong { display: block; font-size: 19px; }
+  .flow-cap .muted { font-size: 15px; }
+  .flow-steps { margin: 0; padding: 0; list-style: none; }
+  .flow-steps li { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 0 0 18px; }
+  .flow-steps li:not(:last-child)::after {
+    content: ""; position: absolute; left: 21px; top: 40px; bottom: 4px; width: 2px; background: var(--ink);
+  }
+  .flow-n {
+    display: grid; place-items: center; width: 44px; height: 36px;
+    background: var(--ink); color: var(--on-ink); font-family: var(--pixel); font-size: 13px;
+  }
+  .flow-steps p { margin: 2px 0 0; font-size: 16px; color: var(--ink-soft); }
+  .tag-wrong { font-weight: 600; color: var(--values); }
+  .tag-who { font-weight: 600; color: var(--fact); }
+</style>

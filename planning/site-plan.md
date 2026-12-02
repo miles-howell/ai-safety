@@ -119,6 +119,12 @@ Starting question #3 ("What can someone with no technical background do?") is th
 - No ads, no sales, no candidate endorsements, nothing outside AI safety (worksheet 1.7).
 - Corrections are made in place, with a dated note at the bottom of the page and a row in the public changelog.
 
-## Still open
+## Status
 
-Nothing. Planning is complete, and the next step is building the site in Astro.
+The first build is done (Dec 2, 2026): Home, Questions index, Government and Kids question pages, Take Part, Current State with 7 seed tracker entries, About, Privacy and 404. Healthcare exists as a draft (`status: draft`), visible only in `npm run dev`.
+
+### Before launch
+- Accounts: Buttondown username, GoatCounter code, a project contact email, the personal blog URL (all in `src/config.ts`).
+- Research the `<Todo>` items on the launch pages: Springfield's ALPR policy and public comment rules, local school district AI policies, Missouri bills and laws, documented cases for the kids page.
+- Interviews for the "Voices" sections.
+- GitHub Pages settings and DNS (see README).

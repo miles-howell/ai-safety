@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Privacy" description="What this site collects (very little) and why.">
+  <div class="container narrow">
+    <header class="page-head">
+      <p class="label">Privacy</p>
+      <h1 class="page-title">We collect as little as we can</h1>
+    </header>
+    <article class="prose">
+      <h2>Visitor counts</h2>
+      {SITE.goatcounter
+        ? <p>We count page views with GoatCounter, which uses no cookies and collects no personal information. It tells us which pages people read, not who reads them.</p>
+        : <p>We don't run any analytics right now. If we add them, they'll be a privacy-friendly tool that uses no cookies and collects no personal information, and this page will say which one.</p>}
+      <h2>The newsletter</h2>
+      <p>If you sign up, your email address is stored by Buttondown, which sends the newsletter. We use it only to send you updates. You can unsubscribe from any email. See <a href="https://buttondown.com/legal/privacy">Buttondown's privacy policy</a>.</p>
+      <h2>Interactive pages</h2>
+      <p>Some pages let you mark your own answers, like where you'd draw the line on government AI. Those choices are saved only in your own browser. We never see them. The same goes for your light or dark mode setting.</p>
+      <h2>What we never do</h2>
+      <p>No ads, no tracking cookies, and we never sell or share your information.</p>
+      <h2>Fonts</h2>
+      <p>Our fonts load from Google Fonts, which means Google receives your IP address when you load a page.</p>
+    </article>
+  </div>
+</Base>
