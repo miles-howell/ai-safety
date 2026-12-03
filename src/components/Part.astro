@@ -1,5 +1,8 @@
 ---
-// A labeled, colored section. Used by the current question pages; new pages don't have to use it.
+// A labeled section that sits in one layer of rock (see src/lib/strata.ts).
+// Used by the current question pages; new pages don't have to use it.
+import { STRATUM, edge } from '../lib/strata';
+
 interface Props {
   kind: 'known' | 'uncertain' | 'disagree' | 'decide' | 'act' | 'local' | 'visual' | 'voices' | 'talk';
   title?: string;
@@ -17,10 +20,18 @@ const LABELS: Record<Props['kind'], [string, string]> = {
 };
 const { kind, title } = Astro.props;
 const [label, defaultTitle] = LABELS[kind];
+const stratum = STRATUM[kind];
 const id = kind;
 ---
-<section class={`part k-${kind}`} id={id} aria-labelledby={`${id}-h`}>
-  <p class="label">{label}</p>
-  <h2 id={`${id}-h`}>{title ?? defaultTitle}</h2>
-  <slot />
+<section
+  class={`part band k-${kind} ${stratum ? `s-${stratum}` : 's-same'}`}
+  id={id}
+  aria-labelledby={`${id}-h`}
+  style={stratum ? `clip-path: ${edge(kind + (title ?? ''))}` : undefined}
+>
+  <div class="band-in">
+    <p class="label">{label}</p>
+    <h2 id={`${id}-h`}>{title ?? defaultTitle}</h2>
+    <slot />
+  </div>
 </section>

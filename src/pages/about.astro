@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE } from '../config';
+import { edge } from '../lib/strata';
 
 const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : `${SITE.repo}/issues`;
 ---
@@ -13,8 +14,12 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : `${SITE.repo
       <p class="page-intro">I grew up believing technology was the thing I was good at. Then AI arrived and was better at it. This site is what I've done with that.</p>
     </header>
 
-    <article class="prose">
-      <section class="part" id="why">
+  </div>
+
+  <div class="strata">
+  <article class="band s-lime" style={`clip-path: ${edge('about')}`}>
+    <div class="band-in prose">
+      <section class="part" id="why" style="margin-top:0">
         <p class="label">01 / Where this started</p>
         <h2>A small identity crisis</h2>
         <p>I started coding young. By high school I'd built a one-neuron network from scratch to tell limes from lemons, and I was hooked: on the idea that you could take something as slippery as judgment and turn it into numbers a machine could learn.</p>
@@ -68,7 +73,11 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : `${SITE.repo
         <h2>Good.</h2>
         <p>These questions don't have settled answers, and I'd be suspicious of anyone who said they did. If you think I've got something wrong, or you've asked a question I should be asking, <a href={contact}>tell me</a>. I'd rather hear it than not.</p>
       </section>
-    </article>
+    </div>
+  </article>
+  </div>
+
+  <div class="container narrow">
 
     <Newsletter heading="Get each new question by email" text="One email when a new question is published. Nothing else." />
   </div>

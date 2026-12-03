@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import { ROADMAP } from '../../config';
+import { edge } from '../../lib/strata';
 
 const questions = (await getCollection('questions')).sort((a, b) => a.data.order - b.data.order);
 const published = questions.filter((q) => q.data.status === 'published');
@@ -17,6 +18,11 @@ const num = (n: number) => String(n).padStart(2, '0');
       <p class="page-intro">A limited set, on purpose.</p>
     </header>
 
+  </div>
+
+  <div class="strata">
+  <section class="band s-lime" aria-label="Published questions" style={`clip-path: ${edge('questions-index')}`}>
+    <div class="band-in">
     <ol class="post-list">
       {published.map((q) => (
         <li>
@@ -26,7 +32,11 @@ const num = (n: number) => String(n).padStart(2, '0');
         </li>
       ))}
     </ol>
+    </div>
+  </section>
+  </div>
 
+  <div class="container narrow">
     {upcoming.length > 0 && (
       <section class="section" aria-labelledby="up-h">
         <h2 class="section-title" id="up-h">Still to come</h2>

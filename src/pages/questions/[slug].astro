@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Newsletter from '../../components/Newsletter.astro';
+import { edge } from '../../lib/strata';
 
 // Drafts are previewable with `npm run dev` but never built for the live site.
 export async function getStaticPaths() {
@@ -23,11 +24,14 @@ const d = q.data;
       {d.status === 'draft' && <p class="todo todo-research">Draft. Not published on the live site</p>}
     </header>
 
-    <article class="prose">
-      <Content />
+  </div>
 
-      {d.sources.length > 0 && (
-        <section class="part" aria-labelledby="sources-h">
+  <article class="strata">
+    <Content />
+
+    {d.sources.length > 0 && (
+      <section class="part band s-surface sources-band" aria-labelledby="sources-h" style={`clip-path: ${edge('sources')}`}>
+        <div class="band-in">
           <p class="label">Sources</p>
           <h2 id="sources-h">Where this comes from</h2>
           <ol class="sources">
@@ -37,11 +41,12 @@ const d = q.data;
               </li>
             ))}
           </ol>
-        </section>
-      )}
+        </div>
+      </section>
+    )}
+  </article>
 
-    </article>
-
+  <div class="container narrow">
     {next && next.id !== q.id && (
       <nav class="next-q" aria-label="More questions">
         <a href="/questions/">← All questions</a>
