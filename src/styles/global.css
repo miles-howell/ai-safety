@@ -1,6 +1,6 @@
 /* AI Safety for Everyone: Daylight Pixel, reworked for a general audience.
-   Same paper-and-ink look as plannedpixel.com, with bigger text, pixel font only
-   for short labels, color that always means the same thing, and a dark mode. */
+   Same paper-and-ink look as plannedpixel.com, with bigger text, pixel font for
+   short labels, and a dark mode. */
 
 :root {
   --paper: #f6f6fb;
@@ -16,7 +16,7 @@
   --on-ink: #ffffff;
   --shadow-color: var(--ink);
 
-  /* Meaning colors: used the same way on every page. */
+  /* Section colors used by the current question pages. */
   --fact: #2b2bb0;        /* what we know */
   --unsure: #8a6d00;      /* what we don't know (text) */
   --unsure-bar: #ffd400;  /* what we don't know (bar) */
@@ -200,7 +200,7 @@ p, li { overflow-wrap: break-word; }
 .section-lead { margin: -8px 0 28px; max-width: var(--measure); color: var(--ink-soft); }
 
 
-/* The five parts of every breakdown. */
+/* Section colors for the current question pages. */
 .k-known { --c: var(--fact); }
 .k-uncertain { --c: var(--unsure); }
 .k-disagree { --c: var(--values); }
@@ -227,8 +227,6 @@ p, li { overflow-wrap: break-word; }
 .page-head { padding: 56px 0 8px; }
 .page-title { margin: 0 0 16px; font-size: clamp(32px, 5vw, 46px); font-weight: 700; letter-spacing: -0.02em; }
 .page-intro { margin: 0; max-width: var(--measure); font-size: 20px; color: var(--ink-soft); }
-.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; font-size: 15px; color: var(--ink-mute); }
-.meta .stale { color: var(--values); font-weight: 600; }
 
 .prose { max-width: var(--measure); }
 .prose h2 { margin: 56px 0 14px; font-size: 28px; }
@@ -237,7 +235,7 @@ p, li { overflow-wrap: break-word; }
 .prose li { margin-bottom: 8px; }
 .prose blockquote { margin: 0 0 16px; padding: 4px 0 4px 18px; border-left: 4px solid var(--rule); color: var(--ink-soft); }
 
-/* A breakdown section: colored bar + pixel label. */
+/* A labeled section: colored bar + pixel label. */
 .part { margin: 48px 0 0; padding-top: 14px; border-top: 5px solid var(--c, var(--ink)); }
 .part.k-uncertain { border-top-color: var(--unsure-bar); }
 .part.k-act { border-top-color: var(--act-bar); }
@@ -245,9 +243,6 @@ p, li { overflow-wrap: break-word; }
 .part > h2 { margin: 0 0 14px; font-size: 26px; }
 .part > :last-child { margin-bottom: 0; }
 
-.short-version { margin: 32px 0 0; padding: 24px 26px; background: var(--card); border: 2px solid var(--ink); box-shadow: var(--shadow); }
-.short-version p { margin: 0; font-size: 20px; }
-.short-version .label { margin-bottom: 8px; }
 
 .positions { display: grid; gap: 16px; margin: 0 0 16px; padding: 0; list-style: none; }
 .positions li { margin: 0; padding: 16px 20px; background: var(--card); border: 2px solid var(--rule); border-left: 5px solid var(--values); }
@@ -296,5 +291,5 @@ sup.cite a { text-decoration: none; font-size: 0.75em; padding: 0 2px; }
 .muted { color: var(--ink-mute); }
 @media print {
   .topbar, .site-footer, .theme-toggle, .signup, .cta { display: none !important; }
-  .panel, .short-version { box-shadow: none; }
+  .panel { box-shadow: none; }
 }

@@ -12,7 +12,7 @@ export const SITE = {
   buttondown: '',
   // GoatCounter site code (<code>.goatcounter.com). Empty = no analytics script.
   goatcounter: '',
-  // Miles's personal blog, where his own opinions live. Empty = not linked yet.
+  // Miles's personal blog. Empty = not linked yet.
   personalBlog: '',
   // Project contact address for corrections and tips. Empty = "coming soon".
   contactEmail: '',
