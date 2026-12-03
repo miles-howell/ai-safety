@@ -1,98 +1,39 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Newsletter from '../components/Newsletter.astro';
-import TrackerEntry from '../components/TrackerEntry.astro';
 import { SITE } from '../config';
 
-const questions = (await getCollection('questions')).sort((a, b) => a.data.order - b.data.order);
-const latest = (await getCollection('tracker')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
-const TOUCH = [
-  { where: 'Your kid’s school', what: 'Homework apps, chatbots, fake images', href: '/questions/kids/', c: 'var(--gold)' },
-  { where: 'Springfield’s streets', what: '41 license-plate cameras', href: '/questions/government/', c: '#ff4fc8' },
-  { where: 'The doctor’s office', what: 'Scheduling, scans, insurance decisions', href: '/questions/', c: 'var(--act-bar)' },
-  { where: 'Your workplace', what: 'New tools, changing jobs', href: '/take-part/#work', c: 'var(--fact)' },
-];
+const questions = (await getCollection('questions'))
+  .filter((q) => q.data.status === 'published')
+  .sort((a, b) => a.data.order - b.data.order);
+const num = (n: number) => String(n).padStart(2, '0');
 ---
 <Base>
-  <div class="container">
-    <section class="hero">
+  <div class="container narrow">
+    <section class="hero hero-solo">
       <div class="hero-copy">
         <p class="label">{SITE.name}</p>
-        <h1 class="hero-title">You don't have to use AI to have <span class="hl">a say in it.</span></h1>
-        <p class="hero-sub">We break down the hard questions about AI: what's known, what's not, and where people disagree, so anyone can take part in deciding what comes next.</p>
+        <h1 class="hero-title">How do you live in the age of <span class="hl">AI?</span></h1>
+        <p class="hero-sub">I've been writing code since I was a kid. Then AI got better at it than me, and at nearly everything else I thought made me useful. This is a short, finite set of questions I've been working through ever since, and my best attempt at answering them.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="/questions/">Start with a question</a>
-          <a class="btn" href="/now/">See what's happening locally</a>
+          <a class="btn btn-primary" href="/questions/">Read the questions</a>
+          <a class="btn" href="/about/">Why I'm writing this</a>
         </div>
       </div>
-      <ul class="touchpoints panel" aria-label="Where AI already shows up around here">
-        <li class="head" aria-hidden="true">AI IS ALREADY HERE</li>
-        {TOUCH.map((t) => (
-          <li><a href={t.href}><span class="px" style={`background:${t.c}`} aria-hidden="true"></span><span><span class="where">{t.where}</span><span class="what">{t.what}</span></span></a></li>
-        ))}
-      </ul>
     </section>
 
     <section class="section" aria-labelledby="q-h">
-      <p class="label">01 / Already happening</p>
-      <h2 class="section-title" id="q-h">Start with what's close to home</h2>
-      <div class="cards">
-        {questions.map((q) => q.data.status === 'published' ? (
-          <article class="card">
-            <p class="card-kind">Question {String(q.data.order).padStart(2, '0')}</p>
-            <h3 class="card-title"><a href={`/questions/${q.id}/`}>{q.data.title}</a></h3>
-            <p>{q.data.short.split('. ')[0]}.</p>
-            <a class="more-link" href={`/questions/${q.id}/`}>Read the breakdown →</a>
-          </article>
-        ) : (
-          <article class="card soon">
-            <p class="card-kind">Coming soon</p>
-            <h3 class="card-title">{q.data.title}</h3>
-            <p>{q.data.short.split('. ')[0]}.</p>
-          </article>
+      <p class="label">The questions</p>
+      <h2 class="section-title" id="q-h">Start anywhere</h2>
+      <ol class="q-list">
+        {questions.map((q) => (
+          <li>
+            <span class="q-num" aria-hidden="true">{num(q.data.order)}</span>
+            <a href={`/questions/${q.id}/`}>{q.data.title}</a>
+          </li>
         ))}
-        <article class="card">
-          <p class="card-kind">Take part</p>
-          <h3 class="card-title"><a href="/take-part/">What can I actually do?</a></h3>
-          <p>You don't need to understand the code. Most decisions about AI near you are made by people you can reach.</p>
-          <a class="more-link" href="/take-part/">See how →</a>
-        </article>
-      </div>
+      </ol>
+      <p style="margin-top:20px"><a href="/questions/"><strong>All questions, with summaries →</strong></a></p>
     </section>
-
-    <section class="section" aria-labelledby="how-h">
-      <p class="label">02 / How we break it down</p>
-      <h2 class="section-title" id="how-h">Every question, the same five parts</h2>
-      <p class="section-lead">Facts can be checked. Values can't, which is why your voice matters. We keep them apart so you can see which is which.</p>
-      <ul class="legend">
-        <li class="k-known"><strong>What we know</strong><span>The facts, each with a source.</span></li>
-        <li class="k-uncertain"><strong>What we don't know</strong><span>Open questions that time or research could settle.</span></li>
-        <li class="k-disagree"><strong>Where people disagree</strong><span>The values part. Each side, in its own words.</span></li>
-        <li class="k-decide"><strong>Who decides</strong><span>From your kitchen table to Congress.</span></li>
-        <li class="k-act"><strong>What you can do</strong><span>Starting with something that takes five minutes.</span></li>
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="now-h">
-      <p class="label">03 / Where things stand</p>
-      <h2 class="section-title" id="now-h">Recent decisions</h2>
-      <ul class="tracker">
-        {latest.map((e) => <TrackerEntry entry={e} />)}
-      </ul>
-      <p style="margin-top:20px"><a href="/now/"><strong>See everything we're tracking →</strong></a></p>
-    </section>
-
-    <section class="section" aria-labelledby="why-h">
-      <p class="label">04 / Why this exists</p>
-      <h2 class="section-title" id="why-h">AI shouldn't be decided by a few people</h2>
-      <div class="prose">
-        <p>AI is already part of everyday life, in schools, police departments, hospitals and workplaces, whether or not you ever use it yourself.</p>
-        <p>The companies building it have said they shouldn't be the only ones deciding how it's governed. We agree. That means more of us need to be part of the conversation, from school boards to Congress.</p>
-        <p>Showing up is easier when the questions make sense. That's what this site is for. <a href="/about/">More about us →</a></p>
-      </div>
-    </section>
-
-    <Newsletter />
   </div>
 </Base>

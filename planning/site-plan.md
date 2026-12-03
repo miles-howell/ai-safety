@@ -2,7 +2,19 @@
 
 Draft, Dec 2, 2026. Nothing here is built yet. Page-by-page outlines are in `outlines/`.
 
-## Decisions so far
+## Direction change (Dec 3, 2026)
+
+This supersedes the civic-participation framing below wherever the two conflict.
+
+- **Core question:** "How does one live in the age of AI?" The project is a *finite blog*: a fixed list of questions (target 12, 8 at minimum), written one at a time, then finished. Ideas that don't make the list go in a parking-lot file.
+- **Angle:** the intersection of philosophy, machine learning, AI safety and welfare, and sociology, written by someone who builds these systems and has been unsettled by them.
+- **Personal views are now on the site.** This reverses decision #2. There are two page types (`kind` in the questions schema): **essays** (first person, Miles's view) and **breakdowns** (the existing neutral template). Kids, government and healthcare stay as breakdowns.
+- **Democratic involvement** remains a belief and appears on About, but is no longer the site's focus. Local communities stay a focus.
+- **Removed:** Take Part, Current State and the events tracker (all still in git history). Useful Springfield contact details were folded into the government and kids pages.
+- **Site structure:** a short Home, a Questions index with summaries, and a long About. Privacy and 404 stay.
+- **Open:** the site name ("AI Safety for Everyone" is now a placeholder), the essay template, and the reading-level target for essays.
+
+## Decisions so far (Dec 2, superseded where noted above)
 
 | # | Topic | Decision |
 | --- | --- | --- |

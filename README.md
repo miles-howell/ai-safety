@@ -1,6 +1,6 @@
 # AI Safety for Everyone
 
-The hard questions about AI, broken down in plain English, so anyone can take part in deciding what comes next.
+A finite set of questions about how to live in the age of AI.
 Live at **safety.plannedpixel.com** (a Planned Pixel project).
 
 Built with [Astro](https://astro.build). The output is plain static HTML/CSS, with a little JavaScript only for the interactive visuals and the theme toggle
@@ -19,8 +19,7 @@ npm run build    # builds the live site into dist/ (drafts left out)
 | --- | --- |
 | Site name, newsletter, analytics, nav | `src/config.ts` |
 | Question pages (MDX) | `src/content/questions/*.mdx` |
-| Tracker entries (one YAML file each) | `src/content/tracker/*.yaml` |
-| Required fields for both | `src/content.config.ts`. The build fails if a page or entry is missing one. |
+| Required fields | `src/content.config.ts`. The build fails if a page or entry is missing one. |
 | Interactive visuals | `src/components/visuals/` |
 | Colors, fonts, light and dark themes | `src/styles/global.css` |
 | Planning docs and outlines | `planning/` |
@@ -28,13 +27,9 @@ npm run build    # builds the live site into dist/ (drafts left out)
 ## Writing rules
 
 - Every factual claim gets a source. If you don't have one yet, use `<Todo>what's missing</Todo>`. It shows as a visible "Needs source" note. Never fill a gap with an unsourced claim.
-- Keep facts (`kind="known"`) and values (`kind="disagree"`) in separate sections.
-- In "Where people disagree", state each position the way its own supporters would.
+- Set `kind: essay` for first-person essays and `kind: breakdown` (the default) for neutral breakdowns.
+- In breakdowns, keep facts (`kind="known"`) and values (`kind="disagree"`) in separate sections. In "Where people disagree", state each position the way its own supporters would.
 - When you change a published page, update `lastReviewed` and add a line to `changes`.
-
-## Adding a tracker entry
-
-Copy any file in `src/content/tracker/`, rename it `YYYY-MM-DD-short-name.yaml`, and fill it in. Use `status: upcoming` for meetings, hearings and deadlines; those show under "Upcoming dates" on the Current State page.
 
 ## Deploying (one-time setup)
 

@@ -2,50 +2,42 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import { ROADMAP, SITE } from '../../config';
+import { ROADMAP } from '../../config';
+import { fmtDate } from '../../lib/format';
 
 const questions = (await getCollection('questions')).sort((a, b) => a.data.order - b.data.order);
 const published = questions.filter((q) => q.data.status === 'published');
 const upcoming = [...questions.filter((q) => q.data.status === 'draft').map((q) => q.data.title), ...ROADMAP];
+const num = (n: number) => String(n).padStart(2, '0');
+const KIND = { essay: 'Essay', breakdown: 'Breakdown' } as const;
 ---
-<Base title="The questions" description="The hard questions about AI, each broken down into what's known, what's uncertain, where people disagree, who decides and what you can do.">
-  <div class="container">
+<Base title="The questions" description="Every question on the site, with a short summary of each.">
+  <div class="container narrow">
     <header class="page-head">
       <p class="label">The questions</p>
-      <h1 class="page-title">The hard questions, broken down</h1>
-      <p class="page-intro">We start with questions you can already feel in daily life, then build toward the bigger ones. Every question is broken down the same way.</p>
+      <h1 class="page-title">The questions</h1>
+      <p class="page-intro">A limited set, on purpose. Essays are my own answers. Breakdowns lay out what's known and where people disagree, without taking a side.</p>
     </header>
 
-    <ul class="legend" style="margin-top:32px">
-      <li class="k-known"><strong>What we know</strong><span>Facts, with sources</span></li>
-      <li class="k-uncertain"><strong>What we don't know</strong><span>Still open</span></li>
-      <li class="k-disagree"><strong>Where people disagree</strong><span>Values</span></li>
-      <li class="k-decide"><strong>Who decides</strong><span>The people with the power</span></li>
-      <li class="k-act"><strong>What you can do</strong><span>Your part</span></li>
-    </ul>
+    <ol class="post-list">
+      {published.map((q) => (
+        <li>
+          <p class="post-meta"><span>{num(q.data.order)}</span> · {KIND[q.data.kind]} · Updated {fmtDate(q.data.lastReviewed)}</p>
+          <h2 class="post-title"><a href={`/questions/${q.id}/`}>{q.data.title}</a></h2>
+          <p>{q.data.short}</p>
+        </li>
+      ))}
+    </ol>
 
-    <section class="section" aria-labelledby="pub-h">
-      <h2 class="section-title" id="pub-h">Ready to read</h2>
-      <div class="cards">
-        {published.map((q) => (
-          <article class="card">
-            <p class="card-kind">Question {String(q.data.order).padStart(2, '0')}</p>
-            <h3 class="card-title"><a href={`/questions/${q.id}/`}>{q.data.title}</a></h3>
-            <p>{q.data.short}</p>
-            <a class="more-link" href={`/questions/${q.id}/`}>Read the breakdown →</a>
-          </article>
-        ))}
-      </div>
-    </section>
+    {upcoming.length > 0 && (
+      <section class="section" aria-labelledby="up-h">
+        <h2 class="section-title" id="up-h">Still to come</h2>
+        <ul class="prose">
+          {upcoming.map((t) => <li>{t}</li>)}
+        </ul>
+      </section>
+    )}
 
-    <section class="section" aria-labelledby="up-h">
-      <h2 class="section-title" id="up-h">Coming up</h2>
-      <ul class="prose">
-        {upcoming.map((t) => <li>{t}</li>)}
-      </ul>
-      <p class="muted">Have a question you'd like broken down? {SITE.contactEmail ? <a href={`mailto:${SITE.contactEmail}`}>Suggest one.</a> : <a href={`${SITE.repo}/issues`}>Suggest one on GitHub.</a>}</p>
-    </section>
-
-    <Newsletter />
+    <Newsletter heading="Get each new question by email" text="One email when a new question is published or an answer changes. Nothing else." />
   </div>
 </Base>
