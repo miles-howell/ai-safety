@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
+import { edge } from '../lib/strata';
 
 const questions = (await getCollection('questions'))
   .filter((q) => q.data.status === 'published')
@@ -21,8 +22,11 @@ const num = (n: number) => String(n).padStart(2, '0');
         </div>
       </div>
     </section>
+  </div>
 
-    <section class="section" aria-labelledby="q-h">
+  <div class="strata">
+  <section class="band s-lime" aria-labelledby="q-h" style={`clip-path: ${edge('home-questions')}`}>
+    <div class="band-in">
       <p class="label">The questions</p>
       <h2 class="section-title" id="q-h">Start anywhere</h2>
       <ol class="q-list">
@@ -34,6 +38,7 @@ const num = (n: number) => String(n).padStart(2, '0');
         ))}
       </ol>
       <p style="margin-top:20px"><a href="/questions/"><strong>All questions, with summaries →</strong></a></p>
-    </section>
+    </div>
+  </section>
   </div>
 </Base>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE, NAV } from '../config';
+import { edge } from '../lib/strata';
 
 interface Props {
   title?: string;
@@ -25,9 +26,11 @@ const year = new Date().getFullYear();
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e5e8e3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141917" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
     <script is:inline>
       // Apply a saved theme choice before first paint. No saved choice = follow the system.
       try {
@@ -68,7 +71,7 @@ const year = new Date().getFullYear();
       <slot />
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" style={`clip-path: ${edge('footer')}`}>
       <div class="container footer-grid">
         <div>
           <p><strong>{SITE.name}</strong> · a <a href={SITE.parent}>Planned Pixel</a> project by Miles Howell</p>

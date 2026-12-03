@@ -2,12 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE } from '../config';
+import { edge } from '../lib/strata';
 
-const CHANGELOG = [
-  { date: 'Dec 3, 2026', what: 'What this site is for', old: 'Plain-English breakdowns of AI policy questions, plus a tracker of local and state decisions, so more people could take part in governing AI.', now: 'A finite set of questions about how to live in the age of AI, mostly answered in my own voice. The policy breakdowns stay, but the tracker is gone.', why: 'The tracker was the easiest thing to replace and the hardest to keep current. The questions I can’t stop thinking about are the part only I can write.' },
-  { date: 'Dec 2, 2026', what: 'Long-term risks', old: 'Talk only about today’s AI harms; future risks are a distraction.', now: 'Today’s harms and long-term, worst-case risks both deserve attention.', why: 'A fact check showed I had misread a source, and on reflection both matter.' },
-  { date: 'Dec 2, 2026', what: 'Self-regulation', old: 'AI companies can’t be trusted to regulate themselves.', now: 'AI companies shouldn’t be the only ones regulating themselves, and their leaders have said they don’t want to be.', why: 'Leaders of major AI companies have repeatedly asked for regulation.' },
-];
 const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : `${SITE.repo}/issues`;
 ---
 <Base title="About" description="Who's writing this, why, and how: a finite set of questions about living in the age of AI.">
@@ -18,8 +14,12 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : `${SITE.repo
       <p class="page-intro">I grew up believing technology was the thing I was good at. Then AI arrived and was better at it. This site is what I've done with that.</p>
     </header>
 
-    <article class="prose">
-      <section class="part" id="why">
+  </div>
+
+  <div class="strata">
+  <article class="band s-lime" style={`clip-path: ${edge('about')}`}>
+    <div class="band-in prose">
+      <section class="part" id="why" style="margin-top:0">
         <p class="label">01 / Where this started</p>
         <h2>A small identity crisis</h2>
         <p>I started coding young. By high school I'd built a one-neuron network from scratch to tell limes from lemons, and I was hooked: on the idea that you could take something as slippery as judgment and turn it into numbers a machine could learn.</p>
@@ -38,11 +38,6 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : `${SITE.repo
           <li>When should you hand your thinking to a machine, and when should you keep it?</li>
         </ul>
         <p>Someone has asked each of these before. What I can offer is the angle: I sit where machine learning, AI safety and welfare, philosophy and sociology overlap, and I'm asking as someone who builds these systems <em>and</em> someone they've unsettled.</p>
-        <p>There are two kinds of pages here:</p>
-        <ul>
-          <li><strong>Essays</strong> are my own answers, in my own voice. I'll tell you what I think and why, and what would change my mind.</li>
-          <li><strong>Breakdowns</strong> are about specific decisions happening near me, like kids and AI or how local government uses it. Those stay neutral: facts with sources, and each side of the disagreement stated the way its supporters would.</li>
-        </ul>
         <p>When the list is finished, the project is finished. I'll keep revising what's here, but I won't keep adding to it forever.</p>
       </section>
 
@@ -66,34 +61,24 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : `${SITE.repo
         <ul>
           <li><strong>Facts get sources.</strong> Every factual claim links to where it came from. If I haven't found one yet, the page says so in a highlighted note.</li>
           <li><strong>Opinions are labeled.</strong> You should always be able to tell what I know from what I think.</li>
-          <li><strong>Answers can change.</strong> Every page shows when it was last updated, and every change is listed at the bottom of the page.</li>
           <li><strong>No ads, no sales, no outside money.</strong> I pay for this myself. If that ever changes, this page will say who, how much and when, before any money is accepted.</li>
           <li><strong>No candidates, no causes outside AI.</strong> I won't endorse or oppose political candidates.</li>
-          <li><strong>Everything is public.</strong> The whole site is <a href={SITE.repo}>open source on GitHub</a>, so every edit is visible.</li>
+          <li><strong>Everything is public.</strong> The whole site is <a href={SITE.repo}>open source on GitHub</a>.</li>
         </ul>
       </section>
 
-      <section class="part" id="changelog">
-        <p class="label">06 / Changelog</p>
-        <h2>When I change my mind</h2>
-        <p>Changing your mind when the evidence changes is the point. Here's every time I have, newest first.</p>
-        {CHANGELOG.map((c) => (
-          <div class="callout">
-            <p><strong>{c.date} · {c.what}</strong></p>
-            <p><span class="muted">Before:</span> {c.old}</p>
-            <p><span class="muted">Now:</span> {c.now}</p>
-            <p><span class="muted">Why:</span> {c.why}</p>
-          </div>
-        ))}
-      </section>
 
       <section class="part" id="disagree">
-        <p class="label">07 / Disagree?</p>
+        <p class="label">06 / Disagree?</p>
         <h2>Good.</h2>
         <p>These questions don't have settled answers, and I'd be suspicious of anyone who said they did. If you think I've got something wrong, or you've asked a question I should be asking, <a href={contact}>tell me</a>. I'd rather hear it than not.</p>
       </section>
-    </article>
+    </div>
+  </article>
+  </div>
 
-    <Newsletter heading="Get each new question by email" text="One email when a new question is published or an answer changes. Nothing else." />
+  <div class="container narrow">
+
+    <Newsletter heading="Get each new question by email" text="One email when a new question is published. Nothing else." />
   </div>
 </Base>

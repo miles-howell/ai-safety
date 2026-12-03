@@ -3,32 +3,40 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import { ROADMAP } from '../../config';
-import { fmtDate } from '../../lib/format';
+import { edge } from '../../lib/strata';
 
 const questions = (await getCollection('questions')).sort((a, b) => a.data.order - b.data.order);
 const published = questions.filter((q) => q.data.status === 'published');
 const upcoming = [...questions.filter((q) => q.data.status === 'draft').map((q) => q.data.title), ...ROADMAP];
 const num = (n: number) => String(n).padStart(2, '0');
-const KIND = { essay: 'Essay', breakdown: 'Breakdown' } as const;
 ---
 <Base title="The questions" description="Every question on the site, with a short summary of each.">
   <div class="container narrow">
     <header class="page-head">
       <p class="label">The questions</p>
       <h1 class="page-title">The questions</h1>
-      <p class="page-intro">A limited set, on purpose. Essays are my own answers. Breakdowns lay out what's known and where people disagree, without taking a side.</p>
+      <p class="page-intro">A limited set, on purpose.</p>
     </header>
 
+  </div>
+
+  <div class="strata">
+  <section class="band s-lime" aria-label="Published questions" style={`clip-path: ${edge('questions-index')}`}>
+    <div class="band-in">
     <ol class="post-list">
       {published.map((q) => (
         <li>
-          <p class="post-meta"><span>{num(q.data.order)}</span> · {KIND[q.data.kind]} · Updated {fmtDate(q.data.lastReviewed)}</p>
+          <p class="post-meta"><span>{num(q.data.order)}</span></p>
           <h2 class="post-title"><a href={`/questions/${q.id}/`}>{q.data.title}</a></h2>
-          <p>{q.data.short}</p>
+          {q.data.short && <p>{q.data.short}</p>}
         </li>
       ))}
     </ol>
+    </div>
+  </section>
+  </div>
 
+  <div class="container narrow">
     {upcoming.length > 0 && (
       <section class="section" aria-labelledby="up-h">
         <h2 class="section-title" id="up-h">Still to come</h2>
@@ -38,6 +46,6 @@ const KIND = { essay: 'Essay', breakdown: 'Breakdown' } as const;
       </section>
     )}
 
-    <Newsletter heading="Get each new question by email" text="One email when a new question is published or an answer changes. Nothing else." />
+    <Newsletter heading="Get each new question by email" text="One email when a new question is published. Nothing else." />
   </div>
 </Base>
