@@ -174,44 +174,38 @@ p, li { overflow-wrap: break-word; }
   padding: 0 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 .hero-sub { margin: 0; max-width: 56ch; font-size: 20px; color: var(--ink-soft); }
-
 .panel { background: var(--card); border: 2px solid var(--ink); box-shadow: var(--shadow); }
-.touchpoints { flex: 1 1 280px; margin: 0; padding: 0; list-style: none; }
-.touchpoints .head { padding: 14px 20px; border-bottom: 2px solid var(--ink); font-family: var(--pixel); font-size: 12px; letter-spacing: 0.08em; }
-.touchpoints li + li { border-top: 1px solid var(--rule); }
-.touchpoints a { display: flex; gap: 14px; align-items: center; padding: 14px 20px; color: var(--ink); text-decoration: none; }
-.touchpoints a:hover { background: var(--chip); }
-.touchpoints .where { font-weight: 600; }
-.touchpoints .what { display: block; font-size: 15px; color: var(--ink-mute); }
-.touchpoints .px { flex: none; width: 14px; height: 14px; }
+.hero-solo { padding: 72px 0 8px; }
+
+/* ---------- question lists ---------- */
+.q-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.q-list li { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 21px; font-weight: 600; }
+.q-list a { color: var(--ink); text-decoration: none; }
+.q-list a:hover { color: var(--link); text-decoration: underline; }
+.q-num { flex: none; font-family: var(--pixel); font-size: 13px; letter-spacing: 0.06em; color: var(--values); }
+.post-list { margin: 40px 0 0; padding: 0; list-style: none; }
+.post-list li { padding: 28px 0; border-top: 2px solid var(--ink); }
+.post-list li:last-child { border-bottom: 2px solid var(--ink); }
+.post-meta { margin: 0 0 8px; font-family: var(--pixel); font-size: 12px; letter-spacing: 0.06em; color: var(--ink-mute); }
+.post-meta span { color: var(--values); }
+.post-title { margin: 0 0 10px; font-size: clamp(24px, 3.5vw, 28px); line-height: 1.25; }
+.post-title a { color: var(--ink); text-decoration: none; }
+.post-title a:hover { color: var(--link); text-decoration: underline; }
+.post-list p { margin: 0; color: var(--ink-soft); }
+
 
 /* ---------- sections ---------- */
 .section { padding: 72px 0 0; }
 .section-title { margin: 0 0 24px; font-size: clamp(26px, 4vw, 32px); font-weight: 700; }
 .section-lead { margin: -8px 0 28px; max-width: var(--measure); color: var(--ink-soft); }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 28px; }
-.card { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: var(--card); border: 2px solid var(--ink); box-shadow: var(--shadow); }
-.card-kind { margin: 0; font-family: var(--pixel); font-size: 12px; letter-spacing: 0.08em; color: var(--values); }
-.card-title { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
-.card-title a { color: var(--ink); text-decoration: none; }
-.card-title a:hover { text-decoration: underline; }
-.card p { margin: 0; color: var(--ink-soft); }
-.card .more-link { margin-top: auto; padding-top: 6px; font-weight: 600; }
-.card.soon { box-shadow: none; border-style: dashed; }
 
 /* The five parts of every breakdown. */
-.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
-.legend li { padding-top: 12px; border-top: 5px solid var(--c); }
-.legend strong { display: block; color: var(--c); }
-.legend span { font-size: 16px; color: var(--ink-soft); }
 .k-known { --c: var(--fact); }
 .k-uncertain { --c: var(--unsure); }
 .k-disagree { --c: var(--values); }
 .k-decide { --c: var(--decide); }
 .k-act { --c: var(--act); }
-.legend .k-uncertain { border-top-color: var(--unsure-bar); }
-.legend .k-act { border-top-color: var(--act-bar); }
 
 .cta {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px;
@@ -285,29 +279,9 @@ sup.cite a { text-decoration: none; font-size: 0.75em; padding: 0 2px; }
 .talk li::before { content: "“"; font-weight: 700; color: var(--values); }
 .talk li::after { content: "”"; font-weight: 700; color: var(--values); }
 
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.chip { padding: 2px 9px; background: var(--chip); color: var(--ink-soft); font-size: 14px; }
-.badge { display: inline-block; padding: 1px 8px; font-family: var(--pixel); font-size: 11px; letter-spacing: 0.06em; border: 2px solid currentColor; }
-.lvl-local { color: var(--values); }
-.lvl-state { color: var(--fact); }
-.lvl-federal { color: var(--act); }
-.lvl-elsewhere { color: var(--ink-mute); }
 
 .next-q { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 20px; border-top: 2px solid var(--ink); }
 
-/* ---------- tracker ---------- */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
-.filters button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
-.tracker { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
-.entry { padding: 20px 22px; background: var(--card); border: 2px solid var(--ink); }
-.entry-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 15px; color: var(--ink-mute); }
-.entry h3 { margin: 10px 0 6px; font-size: 20px; }
-.entry p { margin: 0 0 10px; color: var(--ink-soft); }
-.entry .weigh-in { padding: 10px 14px; background: var(--chip); border-left: 4px solid var(--act-bar); color: var(--ink); }
-.entry .src { font-size: 15px; }
-.status { font-weight: 600; color: var(--ink); }
-.snapshot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
-.snapshot .card h3 { margin: 0; font-size: 20px; }
 
 /* ---------- footer ---------- */
 .site-footer { margin-top: 96px; padding: 36px 0 48px; border-top: 2px solid var(--ink); font-size: 15px; color: var(--ink-mute); }
@@ -322,5 +296,5 @@ sup.cite a { text-decoration: none; font-size: 0.75em; padding: 0 2px; }
 .muted { color: var(--ink-mute); }
 @media print {
   .topbar, .site-footer, .theme-toggle, .signup, .cta { display: none !important; }
-  .panel, .card, .short-version { box-shadow: none; }
+  .panel, .short-version { box-shadow: none; }
 }

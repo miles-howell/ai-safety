@@ -10,12 +10,14 @@ const source = z.object({
 });
 
 // Every question page. The build fails if a page is missing its review date or sources.
+// kind: 'essay' = first-person, Miles's own view. 'breakdown' = neutral, facts and values kept apart.
 const questions = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/questions' }),
   schema: z.object({
     title: z.string(),
     short: z.string(),
     order: z.number(),
+    kind: z.enum(['essay', 'breakdown']).default('breakdown'),
     status: z.enum(['draft', 'published']),
     icon: z.string().default('?'),
     lastReviewed: z.coerce.date(),
@@ -26,25 +28,4 @@ const questions = defineCollection({
   }),
 });
 
-// One file per tracked decision, bill or event.
-const tracker = defineCollection({
-  loader: glob({ pattern: '**/*.{yaml,yml}', base: './src/content/tracker' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    // 'month' for items where only the month is known (shown as "March 2026").
-    datePrecision: z.enum(['day', 'month']).default('day'),
-    level: z.enum(['local', 'state', 'federal', 'elsewhere']),
-    place: z.string(),
-    topics: z.array(z.string()).min(1),
-    status: z.enum(['upcoming', 'proposed', 'in-committee', 'passed', 'failed', 'in-effect', 'withdrawn', 'ongoing', 'happened']),
-    summary: z.string(),
-    howToWeighIn: z.string().optional(),
-    relatedQuestion: z.string().optional(),
-    sources: z.array(source).min(1),
-    addedBy: z.string().default('miles'),
-    lastChecked: z.coerce.date(),
-  }),
-});
-
-export const collections = { questions, tracker };
+export const collections = { questions };
